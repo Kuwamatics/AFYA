@@ -1,0 +1,2 @@
+ALTER TABLE `psychiatrists` MODIFY COLUMN `providerType` enum('psychiatrist','psychologist','clinical_officer','therapist','nurse','cna','physical_therapist','occupational_therapist','nurse_aid') NOT NULL DEFAULT 'psychiatrist';--> statement-breakpoint
+ALTER TABLE `psychiatrists` ADD `serviceOfferings` text;

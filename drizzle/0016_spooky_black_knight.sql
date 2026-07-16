@@ -1,0 +1,1 @@
+ALTER TABLE `appointments` MODIFY COLUMN `status` enum('pending','pending_payment','confirmed','cancelled','completed','no_show') NOT NULL DEFAULT 'pending_payment';

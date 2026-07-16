@@ -1,0 +1,3 @@
+ALTER TABLE `psychiatrists` ADD `providerType` enum('psychiatrist','therapist','nurse','physical_therapist','occupational_therapist','nurse_aid') DEFAULT 'psychiatrist' NOT NULL;--> statement-breakpoint
+ALTER TABLE `psychiatrists` ADD `patientAgeGroups` enum('adults','children','both') DEFAULT 'both' NOT NULL;--> statement-breakpoint
+ALTER TABLE `psychiatrists` ADD `isNonEmergencyOnly` boolean DEFAULT true;
