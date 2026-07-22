@@ -212,11 +212,11 @@ const normalizeToolChoice = (
 const resolveApiUrl = () =>
   ENV.llmApiUrl && ENV.llmApiUrl.trim().length > 0
     ? `${ENV.llmApiUrl.replace(/\/$/, "")}/v1/chat/completions`
-    : "https://api.openai.com/v1/chat/completions";
+    : "https://api.anthropic.com/v1/chat/completions";
 
 const assertApiKey = () => {
   if (!ENV.llmApiKey) {
-    throw new Error("LLM_API_KEY (or OPENAI_API_KEY) is not configured");
+    throw new Error("LLM_API_KEY (or ANTHROPIC_API_KEY) is not configured");
   }
 };
 
@@ -280,7 +280,7 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
   } = params;
 
   const payload: Record<string, unknown> = {
-    model: "gemini-2.5-flash",
+    model: ENV.llmModel,
     messages: messages.map(normalizeMessage),
   };
 
@@ -296,10 +296,7 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
     payload.tool_choice = normalizedToolChoice;
   }
 
-  payload.max_tokens = 32768
-  payload.thinking = {
-    "budget_tokens": 128
-  }
+  payload.max_tokens = 32768;
 
   const normalizedResponseFormat = normalizeResponseFormat({
     responseFormat,

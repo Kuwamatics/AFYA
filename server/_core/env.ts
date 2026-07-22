@@ -5,10 +5,11 @@ export const ENV = {
   databaseUrl: process.env.DATABASE_URL ?? "",
   isProduction: process.env.NODE_ENV === "production",
 
-  // LLM (OpenAI-compatible). Set LLM_API_URL + LLM_API_KEY (e.g. OpenAI) to enable AI features.
-  llmApiUrl: process.env.LLM_API_URL ?? "https://api.openai.com",
-  llmApiKey: process.env.LLM_API_KEY ?? process.env.OPENAI_API_KEY ?? "",
-  llmModel: process.env.LLM_MODEL ?? "gpt-4o-mini",
+  // LLM — defaults to Anthropic Claude via its OpenAI-compatible endpoint.
+  // Set LLM_API_KEY to your Anthropic API key (sk-ant-...). Override URL/model to use another provider.
+  llmApiUrl: process.env.LLM_API_URL ?? "https://api.anthropic.com",
+  llmApiKey: process.env.LLM_API_KEY ?? process.env.ANTHROPIC_API_KEY ?? process.env.OPENAI_API_KEY ?? "",
+  llmModel: process.env.LLM_MODEL ?? "claude-sonnet-4-5",
 
   // Google Maps (optional; set to enable map/geocoding features).
   googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY ?? "",

@@ -28,12 +28,27 @@ import {
 } from "../drizzle/schema";
 import { ENV } from "./_core/env";
 
+import mysql from "mysql2/promise";
+
 let _db: ReturnType<typeof drizzle> | null = null;
 
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
-      _db = drizzle(process.env.DATABASE_URL);
+      // Build a mysql2 pool ourselves so we control SSL. This lets DATABASE_URL be a plain
+      // mysql://user:pass@host:port/db (no ?ssl=... needed — which DigitalOcean's env field
+      // rejects due to the curly braces). Managed MySQL (DO) requires TLS.
+      const url = new URL(process.env.DATABASE_URL);
+      const pool = mysql.createPool({
+        host: url.hostname,
+        port: url.port ? parseInt(url.port, 10) : 3306,
+        user: decodeURIComponent(url.username),
+        password: decodeURIComponent(url.password),
+        database: url.pathname.replace(/^\//, ""),
+        ssl: { rejectUnauthorized: false },
+        connectionLimit: 10,
+      });
+      _db = drizzle(pool);
     } catch (error) {
       console.warn("[Database] Failed to connect:", error);
       _db = null;
