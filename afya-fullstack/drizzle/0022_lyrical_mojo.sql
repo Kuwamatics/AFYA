@@ -1,0 +1,1 @@
+ALTER TABLE `psychiatrists` ADD `timeZone` varchar(64) DEFAULT 'UTC';

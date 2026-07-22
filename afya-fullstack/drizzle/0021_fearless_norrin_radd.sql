@@ -1,0 +1,122 @@
+CREATE TABLE `clinic_reviews` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`patientId` int NOT NULL,
+	`clinicId` int NOT NULL,
+	`rating` int NOT NULL,
+	`title` varchar(100),
+	`comment` text,
+	`isVerified` boolean DEFAULT false,
+	`isApproved` boolean DEFAULT true,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `clinic_reviews_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `clinics` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`name` varchar(255) NOT NULL,
+	`description` text,
+	`phone` varchar(32) NOT NULL,
+	`email` varchar(320),
+	`website` varchar(255),
+	`address` text NOT NULL,
+	`city` varchar(100) NOT NULL,
+	`region` varchar(100),
+	`latitude` decimal(10,8),
+	`longitude` decimal(11,8),
+	`operatingHours` text,
+	`services` text,
+	`specialties` text,
+	`acceptedInsurance` text,
+	`hasEmergency` boolean DEFAULT false,
+	`hasLab` boolean DEFAULT false,
+	`hasImaging` boolean DEFAULT false,
+	`hasPharmacy` boolean DEFAULT false,
+	`averageRating` decimal(3,2) DEFAULT '0',
+	`reviewCount` int DEFAULT 0,
+	`isVerified` boolean DEFAULT false,
+	`isActive` boolean DEFAULT true,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `clinics_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `labs` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`patientId` int NOT NULL,
+	`psychiatristId` int NOT NULL,
+	`appointmentId` int,
+	`labName` varchar(255) NOT NULL,
+	`labType` enum('blood_test','urine_test','imaging','ecg','ultrasound','ct_scan','mri','pathology','other') NOT NULL,
+	`results` text,
+	`normalRange` text,
+	`status` enum('pending','completed','abnormal') DEFAULT 'pending',
+	`reportUrl` text,
+	`fileKey` varchar(255),
+	`testDate` timestamp,
+	`resultDate` timestamp,
+	`notes` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `labs_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `pharmacies` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`name` varchar(255) NOT NULL,
+	`description` text,
+	`phone` varchar(32) NOT NULL,
+	`email` varchar(320),
+	`website` varchar(255),
+	`address` text NOT NULL,
+	`city` varchar(100) NOT NULL,
+	`region` varchar(100),
+	`latitude` decimal(10,8),
+	`longitude` decimal(11,8),
+	`operatingHours` text,
+	`services` text,
+	`acceptedPaymentMethods` text,
+	`averageRating` decimal(3,2) DEFAULT '0',
+	`reviewCount` int DEFAULT 0,
+	`isVerified` boolean DEFAULT false,
+	`isActive` boolean DEFAULT true,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `pharmacies_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `pharmacy_reviews` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`patientId` int NOT NULL,
+	`pharmacyId` int NOT NULL,
+	`rating` int NOT NULL,
+	`title` varchar(100),
+	`comment` text,
+	`isVerified` boolean DEFAULT false,
+	`isApproved` boolean DEFAULT true,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `pharmacy_reviews_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `prescriptions` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`patientId` int NOT NULL,
+	`psychiatristId` int NOT NULL,
+	`appointmentId` int,
+	`medicationName` varchar(255) NOT NULL,
+	`dosage` varchar(100) NOT NULL,
+	`frequency` varchar(100) NOT NULL,
+	`duration` varchar(100) NOT NULL,
+	`instructions` text,
+	`refills` int DEFAULT 0,
+	`status` enum('active','completed','cancelled') DEFAULT 'active',
+	`prescriptionUrl` text,
+	`fileKey` varchar(255),
+	`issuedDate` timestamp DEFAULT (now()),
+	`expiryDate` timestamp,
+	`notes` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `prescriptions_id` PRIMARY KEY(`id`)
+);

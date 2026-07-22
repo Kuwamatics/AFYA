@@ -1,0 +1,202 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1777266179297,
+      "tag": "0000_cooing_iceman",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1777266430780,
+      "tag": "0001_shiny_santa_claus",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1777268169924,
+      "tag": "0002_nostalgic_zarek",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1777786632243,
+      "tag": "0003_dashing_magma",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1777786895019,
+      "tag": "0004_familiar_caretaker",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1777787833849,
+      "tag": "0005_unique_rawhide_kid",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1777894829083,
+      "tag": "0006_flimsy_devos",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1777915302362,
+      "tag": "0007_minor_gressill",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1777963768074,
+      "tag": "0008_naive_doctor_strange",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1777966245356,
+      "tag": "0009_cloudy_thundra",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1777970481255,
+      "tag": "0010_dry_sister_grimm",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1778042565275,
+      "tag": "0011_hard_dreadnoughts",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "5",
+      "when": 1778085794937,
+      "tag": "0012_hesitant_agent_brand",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "5",
+      "when": 1778210118393,
+      "tag": "0013_faithful_bloodstrike",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "5",
+      "when": 1778349416414,
+      "tag": "0014_organic_riptide",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "5",
+      "when": 1778354644131,
+      "tag": "0015_elite_strong_guy",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "5",
+      "when": 1778354764485,
+      "tag": "0016_spooky_black_knight",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "5",
+      "when": 1778436380710,
+      "tag": "0017_remarkable_shadowcat",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "5",
+      "when": 1778447492557,
+      "tag": "0018_fair_captain_marvel",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "5",
+      "when": 1778452650056,
+      "tag": "0019_parallel_venom",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "5",
+      "when": 1778467062110,
+      "tag": "0020_dusty_prodigy",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "5",
+      "when": 1778536130383,
+      "tag": "0021_fearless_norrin_radd",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "5",
+      "when": 1778546824382,
+      "tag": "0022_lyrical_mojo",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "5",
+      "when": 1779003263593,
+      "tag": "0023_oval_deathstrike",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "5",
+      "when": 1779431449080,
+      "tag": "0024_elite_metal_master",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "5",
+      "when": 1779437947528,
+      "tag": "0025_rare_glorian",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "5",
+      "when": 1779653614242,
+      "tag": "0026_harsh_raza",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "5",
+      "when": 1779667131599,
+      "tag": "0027_careless_retro_girl",
+      "breakpoints": true
+    }
+  ]
+}
