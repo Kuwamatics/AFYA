@@ -8,7 +8,7 @@ export async function setupVite(app: Express, server: Server) {
   // Dynamically import Vite ONLY in dev. This keeps `vite` out of the production
   // bundle/runtime (it's a build-time-only dependency), preventing the
   // "Cannot find package 'vite'" crash when the built server boots in production.
-  const { createServer as createViteServer } = await import("vite");
+  const { createServer : createViteServer } = await import("vite");
   const viteConfig = (await import("../../vite.config")).default;
 
   const serverOptions = {
